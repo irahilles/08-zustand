@@ -11,9 +11,9 @@ interface FetchNotesProps{
 }
 
 export interface InitialValuesProps{
-    title: string,
-    content: string,
-    tag: NoteTag,
+    title: string;
+    content: string;
+    tag: string;
 }
 
 export async function fetchNotes(query: string, page = 1, perPage = 12, tag?: string): Promise<FetchNotesProps>{

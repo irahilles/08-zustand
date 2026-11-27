@@ -10,6 +10,7 @@ import SearchBox from "@/components/SearchBox/SearchBox";
 import NoteForm from "@/components/NoteForm/NoteForm";
 import css from "./NotesPage.module.css";
 import Modal from "@/components/Modal/Modal";
+import Link from "next/link";
 
 interface NotesProps{
   tag?: string;
@@ -18,13 +19,12 @@ interface NotesProps{
 export default function Notes({ tag }: NotesProps) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { data, isLoading } = useQuery({
     queryKey: ["notes", query, page,  tag],
     queryFn: () => fetchNotes(query, page, 12, tag),
     placeholderData: keepPreviousData,
-    refetchOnMount: false,
+    // refetchOnMount: false,
   });
 
   const handleSearchChange = useDebouncedCallback((value: string) => {
@@ -39,7 +39,6 @@ export default function Notes({ tag }: NotesProps) {
     <div className={css.app}>
       <header className={css.toolbar}>
         <SearchBox onSearchChange={handleSearchChange} />
-
         {totalPages > 1 && (
           <Pagination
             totalPages={totalPages}
@@ -47,27 +46,12 @@ export default function Notes({ tag }: NotesProps) {
             onPageChange={setPage}
           />
         )}
-
-        <button
-          type="button"
-          className={css.button}
-          onClick={() => setIsModalOpen(true)}
-        >
-          Create note +
-        </button>
+<Link href="/notes/actions/create" className={css.button}> Create note + </Link>
       </header>
-
   {!isLoading && notes.length === 0 && (
   <p>There are no notes in this category.</p>
       )}
-      
       {notes.length > 0 && <NoteList notes={notes} />}
-
-      {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm onClose={() => setIsModalOpen(false)} />
-        </Modal>
-      )}
     </div>
   );
 }

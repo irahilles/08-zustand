@@ -15,8 +15,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const note = await fetchNoteById(id);
   return {
-    title: `Note: ${note.title}`,
-    description: note.content.slice(0, 30),
+  title: note.title,
+  description: note.content.slice(0, 30),
+  openGraph: {
+    title: note.title,
+    description: note.content.slice(0, 50),
+    url: 'https://notehub.com/',
+    images: [{
+      url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+      width: 1200,
+      height: 630,
+      alt: note.title,
+    }]
+  }
   }
 }
 

@@ -11,26 +11,37 @@ export async function generateMetadata({ params }: NotesPageProps): Promise<Meta
   const { slug } = await params;
   const tag = slug[0] === 'all' ? undefined : slug[0]; 
   return {
-    // title: `Note: ${note.title}`,
-    // description: note.content.slice(0, 30),
-  }
+    title: tag ? `Notes tagged ${tag} | NoteHub` : "All notes | NoteHub",
+    description: tag ? `Notes filtered by ${tag}.` : "Browse all notes.",
+    openGraph: {
+    title: tag ? `Notes tagged ${tag} | NoteHub` : "All notes | NoteHub",
+    description: tag ? `Notes filtered by ${tag}.` : "Browse all notes.",
+      url: 'https://notehub.com/',
+      images: [{
+        url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+        width: 1200,
+        height: 630,
+        alt: "NoteHub",
+      }],
+    },
+  };
 }
 
 const NotesPage = async ({ params }: NotesPageProps) => {
-  const queryClient = new QueryClient();
+  // const queryClient = new QueryClient();
 
   const { slug } = await params;
   const tag = slug[0] === 'all' ? undefined : slug[0];
 
-  await queryClient.prefetchQuery({
-    queryKey: ["notes", "", 1, tag],
-    queryFn: () => fetchNotes("", 1, 12, tag),
-  });
+  // await queryClient.prefetchQuery({
+  //   queryKey: ["notes", "", 1, tag],
+  //   queryFn: () => fetchNotes("", 1, 12, tag),
+  // });
 
   return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
+    // <HydrationBoundary state={dehydrate(queryClient)}>
       <Notes tag={tag} />
-    </HydrationBoundary>
+    // </HydrationBoundary>
   );
 };
 
