@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: NotesPageProps): Promise<Meta
   const { slug } = await params;
   const tag = slug[0] === 'all' ? undefined : slug[0]; 
   return {
-    title: tag ? `Notes tagged ${tag} | NoteHub` : "All notes | NoteHub",
+    title: tag ? `Notes - ${tag} | NoteHub` : "All notes | NoteHub",
     description: tag ? `Notes filtered by ${tag}.` : "Browse all notes.",
     openGraph: {
     title: tag ? `Notes tagged ${tag} | NoteHub` : "All notes | NoteHub",
