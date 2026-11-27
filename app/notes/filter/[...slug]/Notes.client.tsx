@@ -7,9 +7,7 @@ import { fetchNotes } from "@/lib/api";
 import NoteList from "@/components/NoteList/NoteList";
 import Pagination from "@/components/Pagination/Pagination";
 import SearchBox from "@/components/SearchBox/SearchBox";
-import NoteForm from "@/components/NoteForm/NoteForm";
 import css from "./NotesPage.module.css";
-import Modal from "@/components/Modal/Modal";
 import Link from "next/link";
 
 interface NotesProps{
@@ -21,10 +19,9 @@ export default function Notes({ tag }: NotesProps) {
   const [page, setPage] = useState(1);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["notes", query, page,  tag],
+    queryKey: ["notes", query, page, tag],
     queryFn: () => fetchNotes(query, page, 12, tag),
     placeholderData: keepPreviousData,
-    // refetchOnMount: false,
   });
 
   const handleSearchChange = useDebouncedCallback((value: string) => {
@@ -39,7 +36,7 @@ export default function Notes({ tag }: NotesProps) {
     <div className={css.app}>
       <header className={css.toolbar}>
         <SearchBox onSearchChange={handleSearchChange} />
-        {totalPages > 1 && (
+        {totalPages > 0 && (
           <Pagination
             totalPages={totalPages}
             page={page}

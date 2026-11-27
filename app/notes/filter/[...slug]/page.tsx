@@ -8,13 +8,14 @@ type NotesPageProps = {
 export async function generateMetadata({ params }: NotesPageProps): Promise<Metadata> {
   const { slug } = await params;
   const tag = slug[0] === 'all' ? undefined : slug[0]; 
+  const pageUrl = `https://08-zustand-coral-psi.vercel.app/notes/${slug.join("/")}`;
   return {
     title: tag ? `Notes - ${tag} | NoteHub` : "All notes | NoteHub",
     description: tag ? `Notes filtered by ${tag}.` : "Browse all notes.",
     openGraph: {
     title: tag ? `Notes tagged ${tag} | NoteHub` : "All notes | NoteHub",
     description: tag ? `Notes filtered by ${tag}.` : "Browse all notes.",
-      url: 'https://08-zustand-coral-psi.vercel.app/',
+      url: pageUrl,
       images: [{
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
         width: 1200,
