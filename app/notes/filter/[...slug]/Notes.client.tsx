@@ -46,7 +46,7 @@ export default function Notes({ tag }: NotesProps) {
             onPageChange={setPage}
           />
         )}
-<Link href="/notes/actions/create" className={css.button}> Create note + </Link>
+<Link href="/notes/action/create" className={css.button}> Create note + </Link>
       </header>
   {!isLoading && notes.length === 0 && (
   <p>There are no notes in this category.</p>
