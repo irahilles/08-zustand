@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
 title: "Create note",
 description: 'Create a new note',
-url: 'https://notehub.com/',
+url: 'https://08-zustand-coral-psi.vercel.app/',
     images: [{
       url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
       width: 1200,
@@ -28,12 +28,11 @@ const tags: NoteTag[] = [
 ];
 
 export default function CreateNote() {
-
     return (
         <main className={css.main}>
   <div className={css.container}>
     <h1 className={css.title}>Create note</h1>
-                <NoteForm tags={tags} />
+      <NoteForm tags={tags} />
   </div>
 </main>
     )
